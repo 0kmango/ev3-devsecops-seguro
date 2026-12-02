@@ -46,8 +46,8 @@ pipeline {
             steps {
                 echo '=== DEPLOY: aplicación CORREGIDA ==='
                 sh 'docker rm -f appsegura-ev3 || true'
-                sh 'docker run -d --name appsegura-ev3 -p 5002:5000 -e APP_HOST=0.0.0.0 appsegura-ev3'
-                sh 'sleep 5 && curl -s http://localhost:5002/'
+                sh 'docker run -d --name appsegura-ev3 -p 5003:5000 -e APP_HOST=0.0.0.0 appsegura-ev3'
+                sh 'sleep 5 && curl -s http://localhost:5003/'
             }
         }
     }
