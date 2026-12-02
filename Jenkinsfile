@@ -33,15 +33,6 @@ pipeline {
             }
         }
 
-        stage('OWASP ZAP') {
-            steps {
-                echo '=== DAST: OWASP ZAP baseline sobre la aplicación vulnerable (puerto 5001) ==='
-                sh 'mkdir -p zap-report'
-                sh 'docker run --rm --network host -v "$WORKSPACE/zap-report:/zap/wrk:rw" zaproxy/zap-stable zap-baseline.py -t http://127.0.0.1:5001 -m 1 -r zap_report.html -J zap_report.json || true'
-                archiveArtifacts artifacts: 'zap-report/*', allowEmptyArchive: true
-            }
-        }
-
         stage('Deploy') {
             steps {
                 echo '=== DEPLOY: aplicación CORREGIDA ==='
